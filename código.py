@@ -73,7 +73,7 @@ st.header("2. Cursos que ya aprobaste")
 # Armamos la lista de todos los códigos posibles:
 # los de la columna de cursos y también los que solo aparecen como requisito (ej. CCO131)
 todos_los_codigos = []
-for codigo in datos[COL_CODIGO]:
+for codigo in datos[código]:
     codigo = str(codigo).strip().upper()
     if " " not in codigo and codigo not in todos_los_codigos:
         todos_los_codigos.append(codigo)
