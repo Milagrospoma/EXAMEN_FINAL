@@ -37,10 +37,10 @@ datos = pd.read_excel(ARCHIVO, sheet_name=hojas[0])
 # la primera hoja tiene los cursos
 
 # Nombres de las columnas tal como están en el Excel (algunas tienen un espacio al final)
-COL_CODIGO = "nombre de curso"
-COL_ESPECIALIDAD = "especialidad "
+COL_CODIGO = "código"
+COL_ESPECIALIDAD = "especialidad"
 COL_PRACTICA = "clase práctica"
-COL_JP = "jp "
+COL_JP = "jp"
 COL_HORARIO_JP = "horario "     
 COL_REQUISITO = "curso requisito "
 # Columnas que tienen un valor por cada docente, separados por comas
@@ -73,7 +73,7 @@ st.header("2. Cursos que ya aprobaste")
 # Armamos la lista de todos los códigos posibles:
 # los de la columna de cursos y también los que solo aparecen como requisito (ej. CCO131)
 todos_los_codigos = []
-for codigo in datos[código]:
+for codigo in datos[COL:CODIGO]:
     codigo = str(codigo).strip().upper()
     if " " not in codigo and codigo not in todos_los_codigos:
         todos_los_codigos.append(codigo)
