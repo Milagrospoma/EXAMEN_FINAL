@@ -20,13 +20,13 @@ from streamlit_folium import st_folium
 # ------------------------------------------------------------
 
 st.set_page_config(
-  page_title="Buscador de cursos FCAC 2026-2",
+  page_title="MODO MATRÍCULA",
   page_icon="👩🏽‍💻",
   layout="wide")
 
 # Título de la página
-st.title("Buscador de cursos FCAC 2026-2")
-st.write("Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias y Artes de la Comunicación.")
+st.title("MODO MATRÍCULA: Buscador de cursos FCAC 2026-2")
+st.write("¡Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias y Artes de la Comunicación!")
 
 
 
