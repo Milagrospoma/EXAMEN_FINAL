@@ -177,7 +177,7 @@ for indice, fila in datos.iterrows():                       # recorremos cada cu
     requisito = str(fila[COL_REQUISITO]).strip()
 
     # ¿El curso que deseo llevar es de mi especialidad o es común para todos?
-    es_de_mi_especialidad = especialidad_curso == especialidad_excel or especialidad_curso == "todos"
+es_de_mi_especialidad = especialidad_curso.lower() == especialidad_excel
 
     # ¿Ya aprobé este curso? Si es así, no lo muestro
     ya_aprobado = codigo in aprobados
