@@ -271,6 +271,7 @@ if len(coincidencias) == 0:
             if codigo in aprobados:
                 st.write(f"- **{codigo}**: lo marcaste como aprobado.")
             elif especialidad_curso.lower() != especialidad_excel and especialidad_curso.lower() != "todos":
+                st.write(f"- **{codigo}**: es de otra especialidad ({especialidad_curso}).")
             else:
                 st.write(f"- **{codigo}**: aún no cumples el requisito ({requisito}). "
                          "Si ya lo aprobaste, márcalo en la pregunta 2.")
