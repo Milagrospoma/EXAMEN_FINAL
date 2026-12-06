@@ -73,7 +73,7 @@ st.header("2. Cursos que ya aprobaste")
 # Armamos la lista de todos los códigos posibles:
 # los de la columna de cursos y también los que solo aparecen como requisito (ej. CCO131)
 todos_los_codigos = []
-for codigo in datos[COL:CODIGO]:
+for codigo in datos[COL_CODIGO]:
     codigo = str(codigo).strip().upper()
     if " " not in codigo and codigo not in todos_los_codigos:
         todos_los_codigos.append(codigo)
@@ -259,14 +259,15 @@ for indice, docente in tabla_docentes.iterrows():
     st.markdown(f"**#{puesto} · {docente['docente']}**")
 
     # Foto del profesor (solo si hay un enlace)
-    if docente["foto profesor"].startswith("http"):
-        st.image(docente["foto profesor"], width=120)
+    url_foto = str((docente["foto profesor"]).strip() 
+        
+    # Si el enlace es de Google Drive, lo convierte a enlace directo de imagen
+    if "drive.google.com" in url_foto and "/d/" in url_foto:
+        id_imagen = url_foto.split("/d/")[1].split("/")[0]
+        url_foto = f"https://drive.google.com/uc?export=view&id={id_imagen}"
 
-    st.write("🕒 **Horario:**", docente["horario"])
-    st.write("⭐ **Calificación docente:**", docente["calificación docente"])
-    st.write("📊 **Promedio del ciclo pasado:**", docente["promedio "])
-    st.write("✉️ **Correo:**", docente["correo docente"])
-    puesto = puesto + 1
+    if url_foto.startswith("http"):
+        st.image(url_foto, width=120)
 
 # ---------- 13. CLASE PRÁCTICA (if / elif / else) ----------
 st.header("6. Clase práctica")
