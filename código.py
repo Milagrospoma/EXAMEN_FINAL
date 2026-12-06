@@ -131,24 +131,38 @@ especialidad_excel = ESPECIALIDADES[especialidad_elegida]
 # ---------- 5. PREGUNTA 2: CURSOS QUE YA APROBASTE ----------
 st.header("2. Cursos que ya aprobaste")
 
-# Armamos la lista de todos los códigos posibles:
-# los de la columna de cursos y también los que solo aparecen como requisito (ej. CCO131)
+# Armamos un diccionario {código: nombre} y la lista de todos los códigos posibles
+nombres_por_codigo = {}
 todos_los_codigos = []
-for codigo in datos[COL_CODIGO]:
-    codigo = str(codigo).strip().upper()
-    if " " not in codigo and codigo not in todos_los_codigos:
-        todos_los_codigos.append(codigo)
+
+for indice, fila in datos.iterrows():
+    codigo = str(fila[COL_CODIGO]).strip().upper()
+    if " " not in codigo and codigo != "NAN":
+        if codigo not in todos_los_codigos:
+            todos_los_codigos.append(codigo)
+        if COL_NOMBRE in datos.columns and not pd.isna(fila[COL_NOMBRE]):
+            nombres_por_codigo[codigo] = str(fila[COL_NOMBRE]).strip()
 
 for requisito in datos[COL_REQUISITO]:
-    for parte in str(requisito).split("/"):            # "CCE220 / 1CCE11" -> ["CCE220 ", " 1CCE11"]
+    for parte in str(requisito).split("/"):
         parte = parte.strip().upper()
         if parte != "-" and parte != "NAN" and " " not in parte and parte not in todos_los_codigos:
             todos_los_codigos.append(parte)
 
-todos_los_codigos.sort()                                # orden alfabético para encontrarlos fácil
+todos_los_codigos.sort()
 
-# multiselect permite marcar varios cursos a la vez
-aprobados = st.multiselect("Marca los cursos que ya aprobaste:", todos_los_codigos)
+# Función que define cómo se muestra cada opción en el menú desplegable
+def mostrar_curso_con_nombre(codigo):
+    if codigo in nombres_por_codigo:
+        return f"{codigo} – {nombres_por_codigo[codigo]}"
+    return codigo
+
+# multiselect muestra "CÓDIGO – Nombre", pero guarda en 'aprobados' solo el código
+aprobados = st.multiselect(
+    "Marca los cursos que ya aprobaste:",
+    todos_los_codigos,
+    format_func=mostrar_curso_con_nombre
+)
 
 
 # ---------- 6. FILTRAR LOS CURSOS ----------
