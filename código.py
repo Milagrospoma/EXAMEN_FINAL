@@ -259,7 +259,7 @@ for indice, docente in tabla_docentes.iterrows():
     st.markdown(f"**#{puesto} · {docente['docente']}**")
 
     # Foto del profesor (solo si hay un enlace)
-    url_foto = str((docente["foto profesor"]).strip() 
+    url_foto = str(docente["foto profesor"]).strip() 
         
     # Si el enlace es de Google Drive, lo convierte a enlace directo de imagen
     if "drive.google.com" in url_foto and "/d/" in url_foto:
