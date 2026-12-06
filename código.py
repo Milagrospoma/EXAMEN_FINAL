@@ -14,7 +14,12 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-
+import base64
+import matplotlib.pyplot as plt
+import folium
+import pandas as pd
+import streamlit as st
+from streamlit_folium import st_folium
 # ------------------------------------------------------------
 # 2. CONFIGURACIÓN GENERAL DE LA PÁGINA
 # ------------------------------------------------------------
@@ -23,6 +28,28 @@ st.set_page_config(
   page_title="MODO MATRÍCULA",
   page_icon="👩🏽‍💻",
   layout="wide")
+
+# FONDO DE PANTALLA
+def poner_fondo(archivo_imagen):
+    with open(archivo_imagen, "rb") as f:
+        datos_img = base64.b64encode(f.read()).decode()
+    
+    st.markdown(
+        f"""
+        <style>
+        .stApp {{
+            background-image: linear-gradient(rgba(30, 5, 15, 0.78), rgba(30, 5, 15, 0.88)), 
+                              url("data:image/jpg;base64,{datos_img}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+poner_fondo("fachada_comunica.jpg")
 
 # Título de la página
 st.markdown(
