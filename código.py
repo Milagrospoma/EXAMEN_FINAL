@@ -177,7 +177,7 @@ for indice, fila in datos.iterrows():                       # recorremos cada cu
     requisito = str(fila[COL_REQUISITO]).strip()
 
     # ¿El curso que deseo llevar es de mi especialidad o es común para todos?
-    es_de_mi_especialidad = especialidad_curso.lower() == especialidad_excel
+    es_de_mi_especialidad = especialidad_curso.lower() == especialidad_excel or especialidad_curso.lower() == "todos"
 
     # ¿Ya aprobé este curso? Si es así, no lo muestro
     ya_aprobado = codigo in aprobados
@@ -270,8 +270,7 @@ if len(coincidencias) == 0:
             # Mostramos el motivo según el caso
             if codigo in aprobados:
                 st.write(f"- **{codigo}**: lo marcaste como aprobado.")
-            elif especialidad_curso != especialidad_excel and especialidad_curso != "todos":
-                st.write(f"- **{codigo}**: es de otra especialidad ({especialidad_curso}).")
+            elif especialidad_curso.lower() != especialidad_excel and especialidad_curso.lower() != "todos":
             else:
                 st.write(f"- **{codigo}**: aún no cumples el requisito ({requisito}). "
                          "Si ya lo aprobaste, márcalo en la pregunta 2.")
