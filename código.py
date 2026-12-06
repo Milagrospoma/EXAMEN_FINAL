@@ -28,7 +28,10 @@ st.set_page_config(
 st.title("MODO MATRÍCULA: Buscador de cursos FCAC 2026-2")
 st.write("¡Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias y Artes de la Comunicación!")
 
-
+# Imagen centrada debajo de la bienvenida
+col1, col2, col3 = st.columns([1, 2, 1])
+with col2:
+    st.image("cuervo_comunica.png", use_container_width=True)
 
 # ---------- 3. LEER LA BASE DE DATOS ----------
 ARCHIVO = "base de datos.xlsx"                       
