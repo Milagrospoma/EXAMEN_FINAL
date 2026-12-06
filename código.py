@@ -20,13 +20,25 @@ from streamlit_folium import st_folium
 # ------------------------------------------------------------
 
 st.set_page_config(
-  page_title="Buscador de cursos FCAC 2026-2",
+  page_title="MODO MATRÍCULA",
   page_icon="👩🏽‍💻",
   layout="wide")
 
 # Título de la página
-st.title("Buscador de cursos FCAC 2026-2")
-st.write("Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias y Artes de la Comunicación.")
+st.markdown(
+    """
+    <h1 style="text-align: center;">MODO MATRÍCULA: Buscador de cursos FCAC 2026-2</h1>
+    <p style="text-align: center; font-size: 18px;">
+        ¡Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias y Artes de la Comunicación!
+    </p>
+    """,
+    unsafe_allow_html=True
+)
+
+# Imagen centrada debajo de la bienvenida
+col1, col2, col3 = st.columns([1, 2, 1])
+with col2:
+    st.image("cuervo_comunica.png", use_container_width=True)
 
 
 
