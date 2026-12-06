@@ -34,17 +34,20 @@ st.write("¡Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias
 ARCHIVO = "base de datos.xlsx"                       
 hojas = pd.ExcelFile(ARCHIVO).sheet_names            
 datos = pd.read_excel(ARCHIVO, sheet_name=hojas[0])  
-# la primera hoja tiene los cursos
 
-# Nombres de las columnas tal como están en el Excel (algunas tienen un espacio al final)
+# Limpiamos automáticamente espacios extra y pasamos todos los encabezados a minúsculas
+datos.columns = datos.columns.astype(str).str.strip().str.lower()
+
+# Nombres de las columnas (ya limpios, sin espacios al final y en minúsculas)
 COL_CODIGO = "código"
 COL_ESPECIALIDAD = "especialidad"
 COL_PRACTICA = "clase práctica"
 COL_JP = "jp"
-COL_HORARIO_JP = "horario "     
-COL_REQUISITO = "curso requisito "
+COL_HORARIO_JP = "horario"
+COL_REQUISITO = "curso requisito"
+
 # Columnas que tienen un valor por cada docente, separados por comas
-COLUMNAS_DOCENTE = ["docente", "horario", "calificación docente", "promedio ", "correo docente", "foto profesor"]
+COLUMNAS_DOCENTE = ["docente", "horario", "calificación docente", "promedio", "correo docente", "foto profesor"]
 
 # Diccionario: lo que ve el usuario : cómo está escrito en el Excel
 ESPECIALIDADES = {
