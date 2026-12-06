@@ -25,8 +25,15 @@ st.set_page_config(
   layout="wide")
 
 # Título de la página
-st.title("MODO MATRÍCULA: Buscador de cursos FCAC 2026-2")
-st.write("¡Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias y Artes de la Comunicación!")
+st.markdown(
+    """
+    <h1 style="text-align: center;">MODO MATRÍCULA: Buscador de cursos FCAC 2026-2</h1>
+    <p style="text-align: center; font-size: 18px;">
+        ¡Encuentra tus cursos, docentes y horarios de la Facultad de Ciencias y Artes de la Comunicación!
+    </p>
+    """,
+    unsafe_allow_html=True
+)
 
 # Imagen centrada debajo de la bienvenida
 col1, col2, col3 = st.columns([1, 2, 1])
